@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wanderlust Travel Agency</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 40px;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+        }
+
+        /* Hero */
+        .hero {
+            height: 90vh;
+            background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 600px;
+            animation: fadeInUp 1s ease-in-out;
+        }
+
+        .hero button {
+            padding: 12px 25px;
+            border: none;
+            background: #ff9800;
+            color: #fff;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 40px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* Destinations */
+        .grid {
+            display: grid;
+            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        /* Packages */
+        .package-btn {
+            background: #0077ff;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* How It Works */
+        .steps {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #ff9800;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+            margin: 0 auto 15px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .testimonial {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+        }
+
+        /* Newsletter */
+        .newsletter form {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .newsletter input {
+            padding: 10px 15px;
+            width: 250px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .newsletter button {
+            padding: 10px 20px;
+            border: none;
+            background: #ff9800;
+            color: #fff;
+            border-radius: 5px;
+        }
+
+        /* Contact */
+        .contact-container {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-container form {
+            flex: 1;
+            min-width: 280px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .contact-container input,
+        .contact-container textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .contact-container button {
+            padding: 10px 20px;
+            background: #0077ff;
+            border: none;
+            color: #fff;
+            border-radius: 5px;
+        }
+
+        .map-mock {
+            flex: 1;
+            min-width: 280px;
+            background: url('https://images.unsplash.com/photo-1502920917128-1aa500764cbd') center/cover;
+            border-radius: 10px;
+            height: 350px;
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: #ddd;
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        footer ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        footer a {
+            color: #ddd;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo"><strong>Wanderlust</strong></div>
+        <nav>
+            <ul>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#packages">Packages</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Explore the World with Us</h1>
+            <p>Your journey to breathtaking destinations starts here.</p>
+            <button>Book Now</button>
+        </div>
+    </section>
+
+    <section id="destinations">
+        <h2>Popular Destinations</h2>
+        <div class="grid">
+            <div class="card"><img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad" />
+                <div class="card-content">
+                    <h3>Paris</h3>
+                    <p>The city of lights awaits you.</p>
+                </div>
+            </div>
+            <div class="card"><img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1" />
+                <div class="card-content">
+                    <h3>Bali</h3>
+                    <p>Tropical paradise like no other.</p>
+                </div>
+            </div>
+            <div class="card"><img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b" />
+                <div class="card-content">
+                    <h3>Tokyo</h3>
+                    <p>Where tradition meets modernity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="packages">
+        <h2>Tour Packages</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-content">
+                    <h3>Europe 7-Day Tour</h3>
+                    <p>₹89,999</p><button class="package-btn">View Details</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <h3>Maldives Luxury Trip</h3>
+                    <p>₹1,29,999</p><button class="package-btn">View Details</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <h3>Singapore Getaway</h3>
+                    <p>₹59,999</p><button class="package-btn">View Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Choose Destination</h3>
+                <p>Select from our curated travel spots.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Book Package</h3>
+                <p>Easy booking with secure payment.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Enjoy Trip</h3>
+                <p>Create unforgettable memories.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Traveler Testimonials</h2>
+        <div class="testimonials">
+            <div class="testimonial"><img src="https://randomuser.me/api/portraits/women/44.jpg" />
+                <p>“Amazing experience!”</p>
+            </div>
+            <div class="testimonial"><img src="https://randomuser.me/api/portraits/men/32.jpg" />
+                <p>“Loved every moment.”</p>
+            </div>
+            <div class="testimonial"><img src="https://randomuser.me/api/portraits/women/68.jpg" />
+                <p>“Highly recommended!”</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="blog">
+        <h2>Travel Blog</h2>
+        <div class="grid">
+            <div class="card"><img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff" />
+                <div class="card-content">
+                    <h3>Top 10 Beaches</h3>
+                    <p>Explore the best beaches worldwide.</p>
+                </div>
+            </div>
+            <div class="card"><img src="https://images.unsplash.com/photo-1499696010188-5f19a5f8f48e" />
+                <div class="card-content">
+                    <h3>Budget Travel Tips</h3>
+                    <p>Travel smart and save more.</p>
+                </div>
+            </div>
+            <div class="card"><img src="https://images.unsplash.com/photo-1519882288-79b3cb51a5e9" />
+                <div class="card-content">
+                    <h3>Hidden Gems</h3>
+                    <p>Discover underrated destinations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <h2>Subscribe to Newsletter</h2>
+        <form>
+            <input type="email" placeholder="Enter your email" />
+            <button>Subscribe</button>
+        </form>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <div class="contact-container">
+            <form>
+                <input type="text" placeholder="Name" />
+                <input type="email" placeholder="Email" />
+                <textarea placeholder="Message"></textarea>
+                <button>Send Message</button>
+            </form>
+            <div class="map-mock"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div>
+            <h3>Wanderlust Travel</h3>
+            <p>Explore. Dream. Discover.</p>
+        </div>
+        <div>
+            <ul>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Support</a></li>
+            </ul>
+        </div>
+    </footer>
+
+</body>
+
+</html>
